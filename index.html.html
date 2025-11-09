@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Erica 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      transition: background 2s ease;
+    }
+
+    .container {
+      text-align: center;
+      color: #fff;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    #mensagem {
+      font-size: 1.2em;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6em;
+      white-space: pre-wrap;
+      opacity: 0;
+    }
+
+    button {
+      background-color: #fff;
+      color: #6c63ff;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #6c63ff;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .heart {
+      position: absolute;
+      color: #ffdde1;
+      font-size: 24px;
+      animation: float 5s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-700px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.8em;
+      color: #ffffff99;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="titulo"></h1>
+    <p id="mensagem"></p>
+    <button onclick="mostrarMensagem()">Clique aqui 💌</button>
+  </div>
+
+  <audio id="musica" src="drake-running-in-houston.mp3" loop></audio>
+
+  <footer>Feito com (quase) boas intenções — Yan 😏</footer>
+
+  <script>
+    function mostrarMensagem() {
+      const titulo = document.getElementById('titulo');
+      const mensagem = document.getElementById('mensagem');
+      const musica = document.getElementById('musica');
+
+      document.body.style.background = "linear-gradient(135deg, #fad0c4, #ff9a9e)";
+      titulo.textContent = "Ei, Erica...";
+      titulo.style.opacity = 1;
+
+      setTimeout(() => {
+        const texto = `Dizem que a vida é feita de momentos... e alguns têm playlist própria 😌
+
+Então, se tocar “Running in Houston” e você lembrar de mim... não é coincidência.
+
+Ah, e só pra constar: se charme fosse crime, você já estaria cumprindo pena perpétua. 💫`;
+
+        mensagem.style.opacity = 1;
+        digitarTexto(texto, mensagem);
+      }, 1500);
+
+      musica.play().catch(() => {
+        alert("Clique em qualquer lugar para permitir o som 🎵");
+      });
+
+      for (let i = 0; i < 25; i++) criarCoracao();
+    }
+
+    function digitarTexto(texto, elemento) {
+      let i = 0;
+      const velocidade = 45; // velocidade da digitação (ms por letra)
+
+      function escrever() {
+        if (i < texto.length) {
+          elemento.textContent += texto.charAt(i);
+          i++;
+          setTimeout(escrever, velocidade);
+        }
+      }
+
+      escrever();
+    }
+
+    function criarCoracao() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💜';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+  </script>
+</body>
+</html>
+
